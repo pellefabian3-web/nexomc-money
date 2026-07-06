@@ -1,0 +1,20 @@
+name: NexoMC-Money
+version: 1.0.0
+description: Ein professionelles Geldverwaltungs-Plugin für Paper Server
+main: de.nexomc.money.NexoMCMoney
+api-version: "1.21"
+authors:
+  - NexoMC Team
+
+commands:
+  money:
+    description: Zeige dein Geld an
+    usage: /money
+    aliases: [cash, balance]
+  pay:
+    description: Zahle einem Spieler Geld
+    usage: /pay <Spieler> <Betrag>
+  admin:
+    description: Admin Befehle für das Geld-System
+    usage: /admin set <Spieler> <Coins> <Premium>
+    permission: nexomc.money.admin
