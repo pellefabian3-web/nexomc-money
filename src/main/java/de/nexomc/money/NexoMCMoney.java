@@ -5,6 +5,7 @@ import de.nexomc.money.manager.MoneyManager;
 import de.nexomc.money.commands.MoneyCommand;
 import de.nexomc.money.commands.PayCommand;
 import de.nexomc.money.commands.AdminCommand;
+import de.nexomc.money.commands.JokeCommand;
 import de.nexomc.money.listener.JoinListener;
 
 public class NexoMCMoney extends JavaPlugin {
@@ -13,9 +14,9 @@ public class NexoMCMoney extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        getLogger().info("═══════════════════════════════════════");
+        getLogger().info("══════════════════════════════════════════════════════════════");
         getLogger().info("   NexoMC Money Plugin wird aktiviert...");
-        getLogger().info("═══════════════════════════════════════");
+        getLogger().info("══════════════════════════════════════════════════════════════");
 
         // Initialisiere den Money Manager
         moneyManager = new MoneyManager(this);
@@ -24,23 +25,25 @@ public class NexoMCMoney extends JavaPlugin {
         getCommand("money").setExecutor(new MoneyCommand(moneyManager));
         getCommand("pay").setExecutor(new PayCommand(moneyManager));
         getCommand("admin").setExecutor(new AdminCommand(moneyManager));
+        getCommand("joke").setExecutor(new JokeCommand());
 
         // Registriere Listener
         getServer().getPluginManager().registerEvents(new JoinListener(moneyManager), this);
 
         getLogger().info("✓ NexoMC Money Plugin erfolgreich aktiviert!");
-        getLogger().info("═══════════════════════════════════════");
+        getLogger().info("✓ Joke Generator integriert!");
+        getLogger().info("══════════════════════════════════════════════════════════════");
     }
 
     @Override
     public void onDisable() {
-        getLogger().info("═══════════════════════════════════════");
+        getLogger().info("══════════════════════════════════════════════════════════════");
         getLogger().info("   NexoMC Money Plugin wird deaktiviert...");
         if (moneyManager != null) {
             moneyManager.saveAllData();
             getLogger().info("✓ Alle Daten gespeichert!");
         }
-        getLogger().info("═══════════════════════════════════════");
+        getLogger().info("══════════════════════════════════════════════════════════════");
     }
 
     public MoneyManager getMoneyManager() {

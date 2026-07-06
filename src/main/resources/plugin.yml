@@ -18,3 +18,7 @@ commands:
     description: Admin Befehle für das Geld-System
     usage: /admin set <Spieler> <Coins> <Premium>
     permission: nexomc.money.admin
+  joke:
+    description: Bekommen einen zufälligen Witz
+    usage: /joke
+    aliases: [witz, funny]
